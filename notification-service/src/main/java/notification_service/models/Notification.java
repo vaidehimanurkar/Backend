@@ -12,73 +12,19 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Notification {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long id;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+@Column(name = "user_id", nullable = false)
+private Long userId;
 
-    @Column(nullable = false)
-    private String message;
+@Column(nullable = false)
+private String message;
 
-    @Column(nullable = false)
-    private String type; 
+@Column(nullable = false)
+private String type;   // e.g., "policy", "payment", "claim", "in-app"
 
-    private String status;
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public Long getUserId() {
-		return userId;
-	}
-
-	public void setUserId(Long userId) {
-		this.userId = userId;
-	}
-
-	public String getMessage() {
-		return message;
-	}
-
-	public void setMessage(String message) {
-		this.message = message;
-	}
-
-	public String getType() {
-		return type;
-	}
-
-	public void setType(String type) {
-		this.type = type;
-	}
-
-	public String getStatus() {
-		return status;
-	}
-
-	public void setStatus(String status) {
-		this.status = status;
-	}
-
-	public Notification() {
-		super();
-	}
-
-	public Notification(Long id, Long userId, String message, String type, String status) {
-		super();
-		this.id = id;
-		this.userId = userId;
-		this.message = message;
-		this.type = type;
-		this.status = status;
-	} 
-    
-    
+@Column(nullable = false)
+private String status; // e.g., "SENT", "PENDING", "READ"
 }
